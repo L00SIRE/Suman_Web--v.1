@@ -1,7 +1,7 @@
 export const nowItems = [
   'CS & Math at Springfield College',
   'TA, Data Structures & Algorithms',
-  'Research: retrieval and graph theory',
+  'Working on graph coloring and a poker bot',
   'President, CS Club',
   'CTO at Saalik Tech',
   'Looking for 2027 internships',

@@ -23,7 +23,7 @@ const Hero = () => {
       <div className="hero-media" aria-hidden="true">
         <motion.div className="hero-photo-wrap" style={{ y: photoY }}>
           <motion.img
-            src="/suman-dangal.jpg?v=2"
+            src="/suman-dangal.jpg?v=3"
             alt="Suman Dangal"
             className="hero-photo"
             initial={{ scale: 1.12, opacity: 0 }}
@@ -43,20 +43,20 @@ const Hero = () => {
         animate="show"
       >
         <motion.h1 className="hero-brand" variants={stagger.item}>
-          Suman<span className="sr-only"> Dangal</span>.
+          Suman Dangal.
         </motion.h1>
 
         <motion.p className="hero-line" variants={stagger.item}>
-          Machine learning
+          I build things.
           <br />
-          and software, built to work.
+          Trying to get better.
         </motion.p>
 
         <motion.p className="hero-sub" variants={stagger.item}>
-          I’m Suman Dangal, a CS and Math student at Springfield College, originally
-          from Kathmandu. I do applied ML research (Best Paper at the Green Cities
-          Conference), co-founded and am CTO at Saalik Tech, previously built
-          mobile infrastructure at Dr. Money, and TA data structures in C++.
+          I’m Suman Dangal, a CS and Math student at Springfield College,
+          originally from Kathmandu. I’m still building Saalik Tech back home,
+          I do research on graphs and machine learning, and I TA data
+          structures. I like making stuff that actually helps people.
         </motion.p>
 
         <motion.div className="hero-actions" variants={stagger.item}>

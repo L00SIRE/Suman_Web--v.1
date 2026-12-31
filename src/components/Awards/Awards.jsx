@@ -30,7 +30,15 @@ const Awards = () => {
           {awards.map((item) => (
             <motion.li key={`${item.label}-${item.detail}`} variants={stagger.item}>
               <span className="award-label">{item.label}</span>
-              <span className="award-detail">{item.detail}</span>
+              <span className="award-detail">
+                {item.link ? (
+                  <a href={item.link} target="_blank" rel="noopener noreferrer">
+                    {item.detail} ↗
+                  </a>
+                ) : (
+                  item.detail
+                )}
+              </span>
             </motion.li>
           ))}
         </motion.ul>

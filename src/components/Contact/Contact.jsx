@@ -40,6 +40,11 @@ const Contact = () => {
     setSubmissionStatus('submitting')
     setStatusMessage('')
 
+    // Never block sending if the lookup fails.
+    const sender = await fetch('/api/visitor', { signal: AbortSignal.timeout?.(3000) })
+      .then((r) => r.json())
+      .catch(() => ({}))
+
     try {
       await emailjs.send(
         'service_f1fogzq',
@@ -50,6 +55,7 @@ const Contact = () => {
           category: 'General',
           message: formData.message,
           to_email: 'sumandangal007@gmail.com',
+          ...sender,
         },
         'DfQN_n_9VGoBsxjpV'
       )

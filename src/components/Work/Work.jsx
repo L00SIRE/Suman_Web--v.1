@@ -24,7 +24,7 @@ const Work = () => {
         >
           <h2 className="section-title">Work</h2>
           <p className="section-subtitle">
-            Research, roles and projects, most recent first within each area.
+            Research, jobs and side projects. Some finished, some I’m still figuring out.
           </p>
         </motion.div>
 
@@ -64,6 +64,16 @@ const Work = () => {
                 <p className="work-blurb">{item.blurb}</p>
                 <div className="work-foot">
                   <p className="work-tech">{item.tech.join(' · ')}</p>
+                  {item.site && (
+                    <a
+                      href={item.site}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="work-link"
+                    >
+                      {item.siteLabel || 'Site →'}
+                    </a>
+                  )}
                   {item.link && (
                     <a
                       href={item.link}
