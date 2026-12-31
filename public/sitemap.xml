@@ -12,4 +12,20 @@
       <image:caption>Portrait of Suman Dangal, Computer Science student at Springfield College</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.sumandangal.com/about/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.sumandangal.com/blog/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.sumandangal.com/blog/equitable-coloring/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://www.sumandangal.com/blog/poker-bot/</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
 </urlset>

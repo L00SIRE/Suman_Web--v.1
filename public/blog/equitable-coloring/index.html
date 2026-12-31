@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Making Hajnal–Szemerédi something you can click through | Suman Dangal</title>
+  <meta name="description" content="Why we built a step-by-step visualizer for equitable graph coloring and the Kierstead–Kostochka algorithm.">
+  <meta name="author" content="Suman Dangal">
+  <link rel="canonical" href="https://www.sumandangal.com/blog/equitable-coloring/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Making Hajnal–Szemerédi something you can click through | Suman Dangal">
+  <meta property="og:description" content="Why we built a step-by-step visualizer for equitable graph coloring and the Kierstead–Kostochka algorithm.">
+  <meta property="og:url" content="https://www.sumandangal.com/blog/equitable-coloring/">
+  <meta property="og:image" content="https://www.sumandangal.com/suman-dangal.jpg">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://www.sumandangal.com/blog/equitable-coloring/", "name": "Making Hajnal\u2013Szemer\u00e9di something you can click through | Suman Dangal", "description": "Why we built a step-by-step visualizer for equitable graph coloring and the Kierstead\u2013Kostochka algorithm.", "headline": "Making Hajnal\u2013Szemer\u00e9di something you can click through", "datePublished": "2026-12-31", "author": {"@type": "Person", "@id": "https://www.sumandangal.com/#person", "name": "Suman Dangal", "url": "https://www.sumandangal.com/"}, "image": "https://www.sumandangal.com/suman-dangal.jpg"}</script>
+</head>
+<body>
+  <nav><a href="/">Suman Dangal</a> <a href="/about/">About</a> <a href="/blog/">Writing</a></nav>
+  <main>
+    <h1>Making Hajnal–Szemerédi something you can click through</h1>
+
+<p>Graphs change while an algorithm runs on them, but we mostly learn them from still pictures. You look at a diagram, nod along, and then realize you can’t say what happens on the next step.</p>
+<p>So Saharsha Pandey, Chhandak Roy and I built an <a href="https://graph-theory-visualizer-self.vercel.app/">equitable coloring visualizer</a>. It started as a research poster at Springfield College, advised by Dr. Tyler Markenen.</p>
+<h2>The theorem</h2>
+<p>If no vertex in a graph has more than r neighbors, you can color it with r+1 colors so that neighbors never match <em>and</em> the color groups differ in size by at most one. That’s the Hajnal–Szemerédi theorem. The second condition is what makes it hard.</p>
+<p>Kierstead and Kostochka published a short proof in 2008. It’s constructive, which means you can run it as an algorithm. Reading it cold is rough, and I wanted to watch every recoloring happen.</p>
+<h2>How it works, roughly</h2>
+<p>Start with no edges, where an equitable coloring is easy. Add the edges back one vertex at a time. When a new edge joins two vertices of the same color, move one of them. Now one color class is a bit too big and another a bit too small, so you look for a chain of moves from the big one to the small one. If there isn’t a chain, you recurse on a smaller part of the graph.</p>
+<p>The code returns a snapshot at every step and the page animates them. You can turn the shortcuts off to force the recursive case and see it run. There are tests for both cases and a randomized one that checks every run ends proper and equitable.</p>
+<p>The same canvas also does BFS, DFS, bipartite checks, DSATUR, edge coloring, the four color theorem and Hall’s theorem.</p>
+<p><a href="https://github.com/L00SIRE/equitable-coloring-visualizer">Code on GitHub</a>. The paper is Kierstead and Kostochka, “A Short Proof of the Hajnal–Szemerédi Theorem on Equitable Colouring,” 2008.</p>
+  </main>
+</body>
+</html>

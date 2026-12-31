@@ -1,0 +1,6 @@
+body { margin: 0; background: #0a0a0a; color: #e8e8e4; font: 1.05rem/1.7 system-ui, sans-serif; }
+nav, main { max-width: 40rem; margin: 0 auto; padding: 1.25rem 16px; }
+nav { display: flex; gap: 1.25rem; }
+a { color: #fff; }
+h1, h2 { line-height: 1.25; }
+img { max-width: 100%; height: auto; }

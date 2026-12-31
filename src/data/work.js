@@ -29,7 +29,7 @@ export const workItems = [
     id: "graph",
     kind: "research",
     title: "Equitable graph coloring",
-    meta: "Independent research",
+    meta: "With Saharsha Pandey and Chhandak Roy",
     dates: "2024 – now",
     blurb:
       "I’m working through the Hajnal–Szemerédi theorem and the Kierstead–Kostochka algorithm, and turning them into code you can step through. I also measure where it gets slow.",

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I wrote a poker bot and some of my notes were wrong | Suman Dangal</title>
+  <meta name="description" content="A heads-up no-limit hold’em bot in C++20: what worked, what it beats, and which formulas were wrong.">
+  <meta name="author" content="Suman Dangal">
+  <link rel="canonical" href="https://www.sumandangal.com/blog/poker-bot/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="I wrote a poker bot and some of my notes were wrong | Suman Dangal">
+  <meta property="og:description" content="A heads-up no-limit hold’em bot in C++20: what worked, what it beats, and which formulas were wrong.">
+  <meta property="og:url" content="https://www.sumandangal.com/blog/poker-bot/">
+  <meta property="og:image" content="https://www.sumandangal.com/suman-dangal.jpg">
+  <link rel="stylesheet" href="/blog/blog.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "url": "https://www.sumandangal.com/blog/poker-bot/", "name": "I wrote a poker bot and some of my notes were wrong | Suman Dangal", "description": "A heads-up no-limit hold\u2019em bot in C++20: what worked, what it beats, and which formulas were wrong.", "headline": "I wrote a poker bot, and some of my notes were wrong", "datePublished": "2026-12-31", "author": {"@type": "Person", "@id": "https://www.sumandangal.com/#person", "name": "Suman Dangal", "url": "https://www.sumandangal.com/"}, "image": "https://www.sumandangal.com/suman-dangal.jpg"}</script>
+</head>
+<body>
+  <nav><a href="/">Suman Dangal</a> <a href="/about/">About</a> <a href="/blog/">Writing</a></nav>
+  <main>
+    <h1>I wrote a poker bot, and some of my notes were wrong</h1>
+
+<p>I had a pile of notes on how the big poker AIs work, like Libratus and DeepStack, plus some math for exploiting weak players. I wanted to build the pieces and see if the math held up when it actually ran. So I wrote <a href="https://github.com/L00SIRE/pokerbot">pokerbot</a>, a heads-up no-limit hold’em bot in C++20 with no dependencies beyond the standard library and CMake.</p>
+<h2>Checking the basics first</h2>
+<p>The hand evaluator stores cards as bits in a 64-bit integer. To test it I ran all 133,784,560 seven-card hands and compared the count for each category with the known numbers. They all match, in about 0.4 seconds on 8 threads.</p>
+<h2>The river solver</h2>
+<p>I tried four versions of counterfactual regret minimization on the same spot. DCFR came out clearly ahead, about five times less exploitable than CFR+ after the same number of iterations, so it’s the default.</p>
+<h2>Does it win?</h2>
+<p>It beats all my sparring bots. It also doesn’t mean much yet, because those bots are bad. It mostly shows the plumbing works. The real test is playing stronger bots.</p>
+<h2>Where my notes were wrong</h2>
+<p>The bluff-to-value ratio was written as B/P. It should be B/(P+B). One formula for translating bet sizes was upside down. And a variant that was supposed to be 3 to 10 times faster gave me nothing on the spot I tested. I only found these because the code had tests with known answers.</p>
+<p>Next is solving the earlier streets properly. And no, it isn’t for real money sites. That’s against their rules.</p>
+  </main>
+</body>
+</html>
