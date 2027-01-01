@@ -81,7 +81,7 @@ const Work = () => {
                       rel="noopener noreferrer"
                       className="work-link"
                     >
-                      Code →
+                      {item.linkLabel || 'Code →'}
                     </a>
                   )}
                 </div>
